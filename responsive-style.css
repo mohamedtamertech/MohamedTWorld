@@ -1,0 +1,76 @@
+/* 1. تظبيط الأساسيات ومنع خروج العناصر بره الشاشة */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* متغيرات للزوايا تقدر تعدلها من مكان واحد */
+    --radius-small: 8px;
+    --radius-medium: 16px;
+    --radius-large: 24px;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden; /* يمنع السكرول بالعرض في الموبايل */
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+}
+
+/* تظبيط الصور والفيديوهات عشان متطلعش بره شاشة الموبايل */
+img, video, iframe {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-medium); /* زوايا ناعمة تلقائية */
+}
+
+/* حاوية رئيسية تلم محتوى الموقع في النص */
+.container {
+    width: 92%;
+    max-width: 1200px; /* أقصى عرض على سطح المكتب */
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* كلاس جاهز للكروت والمربعات عشان زواياها تبقى مظبوطة */
+.card, .box, button, input {
+    border-radius: var(--radius-medium);
+}
+
+/* =========================================
+   2. وضع الموبايل (الشاشات الأصغر من 768px)
+   ========================================= */
+@media (max-width: 768px) {
+    :root {
+        --radius-medium: 12px; /* زوايا أنعم وأصغر شوية للموبايل */
+    }
+
+    .container {
+        width: 95%;
+        padding: 15px 0;
+    }
+
+    /* تحويل أي صفوف أفقية (Flex/Grid) لعمودية تحت بعض في الموبايل */
+    .row, .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    p  { font-size: 1rem; }
+}
+
+/* =========================================
+   3. وضع سطح المكتب (الشاشات الأكبر من 769px)
+   ========================================= */
+@media (min-width: 769px) {
+    .row, .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+    }
+}
